@@ -1,0 +1,163 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    background: black;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.screen {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Left & Right sides as absolute halves */
+.side {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+}
+
+.side.left {
+    left: 0;
+}
+
+.side.right {
+    right: 0;
+}
+
+.img-box {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Center overlay */
+.center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    z-index: 10;
+    width: 80%;
+}
+
+.title {
+    font-size: 6vw;
+    letter-spacing: 0.1em;
+    margin-bottom: 1vh;
+}
+
+.subtitle {
+    font-size: 2.5vw;
+    margin-bottom: 2vh;
+}
+
+.details {
+    font-size: 1.8vw;
+    opacity: 1.0;
+}
+.details p {
+    margin-bottom: 1vh;
+}
+
+/* Fade in from left and then fade out */
+@keyframes fadeLeftLoop {
+    0% {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    20% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    80% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+}
+
+/* Fade in from right and then fade out */
+@keyframes fadeRightLoop {
+    0% {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    20% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    80% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+}
+
+.side.left .img-box img {
+    animation: fadeLeftLoop 25s linear infinite;
+}
+
+/* Right images */
+.side.right .img-box img {
+    animation: fadeRightLoop 25s linear infinite;
+}
+
+.side.left .img-box:nth-child(1) img {
+    animation-delay: 0s;
+}
+
+.side.left .img-box:nth-child(2) img {
+    animation-delay: 6s;
+}
+
+.side.right .img-box:nth-child(1) img {
+    animation-delay: 3s;
+}
+
+.side.right .img-box:nth-child(2) img {
+    animation-delay: 9s;
+}
+
+.typing-rotate p {
+    font-size: 3.5vw;
+    color: white;
+    display: none; /* hide all initially */
+    margin: 0.5vh 0;
+}
+
+.typing-rotate p:first-child {
+    font-size: 7vw;
+    font-weight: bold;
+    animation: flash 1s infinite;
+}
+@keyframes flash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; } /* slightly dim */
+}
